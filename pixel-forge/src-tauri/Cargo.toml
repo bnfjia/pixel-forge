@@ -1,0 +1,49 @@
+[package]
+name = "pixel-forge"
+version = "0.1.0"
+description = "PixelForge - 像素画动图生成器"
+authors = ["noosdaily"]
+edition = "2021"
+
+[lib]
+name = "pixel_forge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 图像处理
+image = "0.25"
+
+# GIF编码
+gif = "0.13"
+
+# PNG/APNG
+png = "0.17"
+
+# UUID
+uuid = { version = "1", features = ["v4"] }
+
+# 错误处理
+anyhow = "1"
+
+# 并行
+rayon = "1"
+
+# 配置
+directories = "5"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

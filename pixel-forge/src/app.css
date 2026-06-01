@@ -1,0 +1,224 @@
+:root {
+  /* 暖黄色主题 */
+  --bg-primary: #1a1710;
+  --bg-secondary: #231f16;
+  --bg-surface: #2a2518;
+  --bg-hover: #342e20;
+  --bg-active: #3e3728;
+  --bg-input: #1e1b12;
+
+  --text-primary: #f0e6d2;
+  --text-secondary: #c8b896;
+  --text-muted: #9a8a68;
+  --text-dim: #706040;
+
+  --accent: #e8b830;
+  --accent-hover: #f0c848;
+  --accent-bg: rgba(232, 184, 48, 0.12);
+  --accent-border: rgba(232, 184, 48, 0.3);
+
+  --border-default: #3a3220;
+  --border-hover: #4a4230;
+
+  --success-bg: #1e2a10;
+  --success-text: #80c050;
+  --success-border: #2a4a18;
+
+  --error-bg: #2a1010;
+  --error-text: #e05050;
+  --error-border: #4a1818;
+
+  --warning-bg: #2a2410;
+  --warning-text: #e0b030;
+  --warning-border: #4a3a18;
+
+  --tag-bg: #142030;
+  --tag-text: #60a0d0;
+
+  --layer-bg: #80c050;
+  --layer-text: #d0a040;
+  --layer-element: #60a0d0;
+  --layer-effect: #b070d0;
+
+  --scrollbar-track: #1a1710;
+  --scrollbar-thumb: #3a3220;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', '微软雅黑', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+/* Common components */
+.section { margin-bottom: 16px; }
+
+.section h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.sm { padding: 3px 8px; font-size: 11px; }
+
+.btn.danger {
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--error-bg);
+}
+
+.btn.accent {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.btn.accent:hover:not(:disabled) {
+  background: rgba(232, 184, 48, 0.2);
+}
+
+.btn.full { width: 100%; }
+
+.btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  margin-bottom: 8px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-border);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.type-tag.background { background: var(--success-bg); color: var(--layer-bg); }
+.type-tag.text { background: #2a2016; color: var(--layer-text); }
+.type-tag.element { background: var(--tag-bg); color: var(--tag-text); }
+.type-tag.effect { background: #2a1630; color: var(--layer-effect); }
+
+.status {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.status.ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.status.warn {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
+}
+
+.status.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
